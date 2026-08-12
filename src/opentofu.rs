@@ -32,7 +32,7 @@ impl OpenTofuExtension {
                 require_assets: false,
                 pre_release: false,
             },
-        )?;
+        ).map_err(|e| format!("Failed to fetch language server release: {e}. Please check your internet connection or install `tofu-ls` manually."))?;
 
         let (platform, arch) = zed::current_platform();
         let download_url = format!(
